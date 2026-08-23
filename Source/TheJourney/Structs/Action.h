@@ -67,8 +67,6 @@ public:
 	TSubclassOf<UManner> Manner = UNeutralManner::StaticClass();
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (InlineEditConditionToggle))
 	bool Repeating = false;
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, meta = (EditCondition = "Repeating"))
-	float RepeatDelayInSeconds = 1.f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Range = 100.f;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
@@ -77,6 +75,8 @@ public:
 	EActionItemUse ItemUsage = EActionItemUse::None;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	EActionInputPriority ActionInputPriority = EActionInputPriority::Normal;
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	TSubclassOf<UActionType> GeneratesAction = NULL;
 	//todo this needs to be overriden by attack delay? 
 };//todo how long an action takes to complete & how to override it
 
@@ -99,13 +99,27 @@ public:
 	}
 };
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
+class UDepositAction : public UMoveActionType
+{
+	GENERATED_BODY()
+public:
+};
+UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
+class UHarvestAction : public UMoveActionType
+{
+	GENERATED_BODY()
+public:
+	UHarvestAction() {
+		GeneratesAction = UDepositAction::StaticClass();
+	}
+};
+UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
 class UFollowActionType : public UMoveActionType
 {
 	GENERATED_BODY()
 public:
 	UFollowActionType() {
 		Repeating = true;
-		RepeatDelayInSeconds = 0.4f;
 	}
 };
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
@@ -136,7 +150,6 @@ public:
 	UAttackActionType() {
 		Manner = UAggressiveManner::StaticClass();
 		Repeating = true;
-		RepeatDelayInSeconds = 0.4f;
 		Taunts = true;
 		ActionInputPriority = EActionInputPriority::High;
 	}
@@ -168,5 +181,5 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TWeakObjectPtr <UObject> With;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	UActionType* By;
+	const UActionType* By;
 };

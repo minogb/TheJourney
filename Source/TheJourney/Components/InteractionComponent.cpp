@@ -10,27 +10,27 @@ void UInteractionComponent::BeginPlay()
 {
 	Super::BeginPlay();
 }
-ECanInteractResult UInteractionComponent::InteractionAllowed(UActionType* by,
-	TArray<UManner*> allowedManners, TArray<UManner*> blockedManners,
-	TArray<UActionType*> allowedActionTypes, TArray<UActionType*> blockedActionTypes)
+ECanInteractResult UInteractionComponent::InteractionAllowed(const UActionType* by,
+	TArray<TSubclassOf<UManner>> allowedManners, TArray<TSubclassOf<UManner>> blockedManners,
+	TArray<TSubclassOf<UActionType>> allowedActionTypes, TArray<TSubclassOf<UActionType>> blockedActionTypes)
 {
-	for (const  UActionType* action : allowedActionTypes) {
+	for (const  TSubclassOf<UActionType> action : allowedActionTypes) {
 		if (!by->IsA(action->StaticClass())) {
 			return ECanInteractResult::BlockedByList;
 		}
 	}
-	for (const  UActionType* action : blockedActionTypes) {
+	for (const  TSubclassOf<UActionType> action : blockedActionTypes) {
 		if (by->IsA(action->StaticClass())) {
 			return ECanInteractResult::BlockedByList;
 		}
 	}
 	TSubclassOf<UManner> type = ((UActionType*)by->StaticClass())->Manner;
-	for (const  UManner* manner : allowedManners) {
+	for (const  TSubclassOf<UManner> manner : allowedManners) {
 		if (!by->IsA(manner->StaticClass())) {
 			return ECanInteractResult::BlockedByList;
 		}
 	}
-	for (const  UManner* manner : blockedManners) {
+	for (const  TSubclassOf<UManner> manner : blockedManners) {
 		if (by->IsA(manner->StaticClass())) {
 			return ECanInteractResult::BlockedByList;
 		}
@@ -43,7 +43,7 @@ void UInteractionComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	
 }
 
-ECanInteractResult UInteractionComponent::CanInteract(AActor* WhoIs, UObject* With, UActionType* By)
+ECanInteractResult UInteractionComponent::CanInteract(AActor* WhoIs, UObject* With, const UActionType* By)
 {
 	if (!WhoIs)
 		return ECanInteractResult::No;
@@ -59,10 +59,10 @@ ECanInteractResult UInteractionComponent::CanInteract(AActor* WhoIs, UObject* Wi
 		auto gm = world->GetAuthGameMode();
 		if (gm && gm->Implements<UInteractableInterface>()) {
 			
-			TArray<UManner*> allowedManners = IInteractableInterface::Execute_AllowedActionManners(gm);
-			TArray<UManner*> blockedManners = IInteractableInterface::Execute_BlockedActionManners(gm);
-			TArray<UActionType*> allowedActionTypes = IInteractableInterface::Execute_AllowedActionTypes(gm);
-			TArray<UActionType*> blockedActionTypes = IInteractableInterface::Execute_BlockedActionTypes(gm);
+			TArray<TSubclassOf<UManner>> allowedManners = IInteractableInterface::Execute_AllowedActionManners(gm);
+			TArray<TSubclassOf<UManner>> blockedManners = IInteractableInterface::Execute_BlockedActionManners(gm);
+			TArray<TSubclassOf<UActionType>> allowedActionTypes = IInteractableInterface::Execute_AllowedActionTypes(gm);
+			TArray<TSubclassOf<UActionType>> blockedActionTypes = IInteractableInterface::Execute_BlockedActionTypes(gm);
 			if (InteractionAllowed(By,
 				allowedManners, blockedManners,
 				allowedActionTypes, blockedActionTypes) != ECanInteractResult::Yes) {
@@ -73,7 +73,7 @@ ECanInteractResult UInteractionComponent::CanInteract(AActor* WhoIs, UObject* Wi
 	return ECanInteractResult::Yes;
 }
 
-void UInteractionComponent::Interacted(AActor* WhoIs, UObject* With, UActionType* By)
+void UInteractionComponent::Interacted(AActor* WhoIs, UObject* With, const UActionType* By)
 {
 	const UActionType* actionType = ((UActionType*)By->StaticClass());
 	InteractedEvent.Broadcast(WhoIs, GetOwner(), With, actionType);

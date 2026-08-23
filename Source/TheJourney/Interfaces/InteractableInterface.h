@@ -18,15 +18,15 @@ class IInteractableInterface
 	GENERATED_BODY()
 public:
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
-	TArray<UManner*> AllowedActionManners();
-	virtual TArray<UManner*> AllowedActionManners_Implementation() = 0;
+	TArray<TSubclassOf<UManner>> AllowedActionManners();
+	virtual TArray<TSubclassOf<UManner>> AllowedActionManners_Implementation() = 0;
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
-	TArray<UManner*> BlockedActionManners();
-	virtual TArray<UManner*> BlockedActionManners_Implementation() = 0;
+	TArray<TSubclassOf<UManner>> BlockedActionManners();
+	virtual TArray<TSubclassOf<UManner>> BlockedActionManners_Implementation() = 0;
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
-	TArray<UActionType*> AllowedActionTypes();
-	virtual TArray<UActionType*> AllowedActionTypes_Implementation() = 0;
+	TArray<TSubclassOf<UActionType>> AllowedActionTypes();
+	virtual TArray<TSubclassOf<UActionType>> AllowedActionTypes_Implementation() = 0;
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
-	TArray<UActionType*> BlockedActionTypes();
-	virtual TArray<UActionType*> BlockedActionTypes_Implementation() = 0;
+	TArray<TSubclassOf<UActionType>> BlockedActionTypes();
+	virtual TArray<TSubclassOf<UActionType>> BlockedActionTypes_Implementation() = 0;
 };

@@ -54,6 +54,9 @@ public:
 	bool QueueAction(FAction Action);
 	virtual bool QueueAction_Implementation(FAction Action) = 0;
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
+	bool QueueInsertAction(int Position, FAction Action);
+	virtual bool QueueInsertAction_Implementation(int Position, FAction Action) = 0;
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
 	bool ClearActionQueue();
 	virtual bool ClearActionQueue_Implementation() = 0;
 };

@@ -242,8 +242,11 @@ void ASpectatorController::InteractClickCompleted(const FInputActionValue& Value
 		{
 			for (APawn* cPawn : ControllerState.SelectedUnits) {//todo get action
 				FAction newAction;
-				newAction.By = NewObject<UActionType>(UMoveActionType::StaticClass());
+				//todo
+				//newAction.By = (UActionType*)UHarvestAction::StaticClass()->GetDefaultObject<UHarvestAction>();
+				newAction.By = GetDefault<UHarvestAction>();
 				newAction.Range = newAction.By->Range;
+				auto val = newAction.By->GeneratesAction;
 				newAction.CastTime = newAction.By->CastTime;
 				newAction.Who = this;
 				newAction.With = NULL;
