@@ -22,8 +22,8 @@ int AAIUnitController::GetControllingID()
 	return 0;
 }
 
-void AAIUnitController::CompleteAction_Implementation()
-{
+void AAIUnitController::CompleteAction_Implementation(bool Success)
+{//todo success
 	if (!Pawn) {
 		return;
 	}

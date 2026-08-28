@@ -105,11 +105,11 @@ class UDepositAction : public UMoveActionType
 public:
 };
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
-class UHarvestAction : public UMoveActionType
+class UHarvestActionType : public UMoveActionType
 {
 	GENERATED_BODY()
 public:
-	UHarvestAction() {
+	UHarvestActionType() {
 		GeneratesAction = UDepositAction::StaticClass();
 	}
 };

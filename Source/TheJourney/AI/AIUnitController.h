@@ -21,7 +21,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = Interaction)
 	int GetControllingID();
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = Interaction)
-	void CompleteAction();
-	virtual void CompleteAction_Implementation();
+	void CompleteAction(bool Success);
+	virtual void CompleteAction_Implementation(bool Success);
 	virtual void OnPossess(APawn* InPawn);
 };
