@@ -148,20 +148,6 @@ void ATheJourneyPlayerController::OnSetDestinationReleased()
 	// If it was a short press
 	if (FollowTime <= ShortPressThreshold)
 	{
-		//todo queueu actionsw
-		ClearActionQueue();
-		FAction newAction;
-		newAction.By = NewObject<UActionType>(UMoveActionType::StaticClass());
-		newAction.Range = newAction.By->Range;
-		newAction.CastTime = newAction.By->Range;
-		newAction.Who = this;
-		newAction.With = NULL;
-		FActorSpawnParameters params;
-		params.Owner = this;
-		if (TargetActor) {
-			newAction.On = GetWorld()->SpawnActor<AActor>(TargetActor, CachedDestination, FRotator::ZeroRotator, params);
-			ActionQueue.Add(newAction);
-		}
 	}
 	else {
 		ClearActionQueue();

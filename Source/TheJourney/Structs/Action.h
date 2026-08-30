@@ -31,6 +31,25 @@ enum class EActionInputPriority : uint8
 	High = 3	UMETA(DisplayName = "High Priority"),
 	Max = 4		UMETA(DisplayName = "Max Priority"),
 };
+USTRUCT(BlueprintType)
+struct THEJOURNEY_API FAction
+{
+	GENERATED_BODY();
+public:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float Range;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CastTime;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	TObjectPtr<APawn> Who;//TObjectPtr TWeakObjectPtr
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	TObjectPtr<AActor> On;
+	//can these values be enabled/disabled by action type?
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	TWeakObjectPtr <UObject> With;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	const class UActionType* By;
+};
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType, HideDropdown)
 class UManner : public UObject
 {
@@ -62,6 +81,8 @@ class UActionType : public UObject
 	GENERATED_BODY()
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool CancelOutOfRange = false;//todo cancel when other actor moves out of range
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool Taunts = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<UManner> Manner = UNeutralManner::StaticClass();
@@ -77,6 +98,14 @@ public:
 	EActionInputPriority ActionInputPriority = EActionInputPriority::Normal;
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
 	TSubclassOf<UActionType> GeneratesAction = NULL;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float GeneratesActionRange = -1.f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<UActionType> SeeksAction = NULL;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float SeeksActionRange = -1.f;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<UObject> InventoryObject = NULL;//todo
 	//todo this needs to be overriden by attack delay? 
 };//todo how long an action takes to complete & how to override it
 
@@ -111,6 +140,9 @@ class UHarvestActionType : public UMoveActionType
 public:
 	UHarvestActionType() {
 		GeneratesAction = UDepositAction::StaticClass();
+		SeeksAction = UHarvestActionType::StaticClass();
+		SeeksActionRange = 1000.f;
+		ActionInputPriority = EActionInputPriority::Max;
 	}
 };
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
@@ -128,7 +160,9 @@ class UUseActionType : public UMoveActionType
 	GENERATED_BODY()
 public:
 	UUseActionType() {
-		ActionInputPriority = EActionInputPriority::Max;
+		ActionInputPriority = EActionInputPriority::Normal;
+		SeeksAction = UHarvestActionType::StaticClass();
+		SeeksActionRange = 1000.f;
 	}
 };
 UCLASS(MinimalAPI, const, Blueprintable, BlueprintType)
@@ -163,23 +197,4 @@ public:
 	UCastAttackActionType() {
 		ActionInputPriority = EActionInputPriority::No;
 	}
-};
-USTRUCT(BlueprintType)
-struct THEJOURNEY_API FAction
-{
-	GENERATED_BODY();
-public:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	float Range;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	float CastTime;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	TObjectPtr<AActor> Who;//TObjectPtr TWeakObjectPtr
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	TObjectPtr<AActor> On;
-	//can these values be enabled/disabled by action type?
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	TWeakObjectPtr <UObject> With;
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
-	const UActionType* By;
 };

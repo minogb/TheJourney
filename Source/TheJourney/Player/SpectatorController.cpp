@@ -247,7 +247,7 @@ void ASpectatorController::InteractClickCompleted(const FInputActionValue& Value
 				newAction.Range = newAction.By->Range;
 				auto val = newAction.By->GeneratesAction;
 				newAction.CastTime = newAction.By->CastTime;
-				newAction.Who = this;
+				newAction.Who = cPawn;
 				newAction.With = NULL;
 				newAction.On = GetWorld()->SpawnActor<AActor>(TargetActor, Hit.Location, FRotator::ZeroRotator, params);
 				if (cPawn && cPawn->Implements<UControllableInterface>()) {
